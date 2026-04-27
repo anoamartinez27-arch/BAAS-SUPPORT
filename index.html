@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BAAS SUPPORT</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7f6;
+      color: #1f2933;
+      line-height: 1.6;
+    }
+
+    header {
+      background: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    nav {
+      max-width: 1150px;
+      margin: auto;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #0f766e;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #1f2933;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #0f766e;
+    }
+
+    .hero {
+      min-height: 85vh;
+      background: linear-gradient(rgba(15, 118, 110, 0.88), rgba(17, 94, 89, 0.92)),
+      url("https://images.unsplash.com/photo-1603712725038-e9334ae8f39f?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      color: white;
+      display: flex;
+      align-items: center;
+      padding: 60px 20px;
+    }
+
+    .hero-content {
+      max-width: 1150px;
+      margin: auto;
+      width: 100%;
+    }
+
+    .hero h1 {
+      font-size: 54px;
+      max-width: 850px;
+      margin-bottom: 20px;
+      line-height: 1.1;
+    }
+
+    .hero p {
+      font-size: 20px;
+      max-width: 750px;
+      margin-bottom: 25px;
+    }
+
+    .price-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .price-pill {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 10px 15px;
+      border-radius: 999px;
+      font-weight: bold;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 22px;
+      border-radius: 8px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: white;
+      color: #0f766e;
+    }
+
+    .btn-primary:hover {
+      background: #dff7f3;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+
+    .btn-secondary:hover {
+      background: white;
+      color: #0f766e;
+    }
+
+    section {
+      padding: 70px 20px;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title h2 {
+      font-size: 38px;
+      color: #0f766e;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #52616b;
+      max-width: 750px;
+      margin: auto;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      color: #115e59;
+      margin-bottom: 12px;
+      font-size: 24px;
+    }
+
+    .card p {
+      margin-bottom: 15px;
+    }
+
+    .card .price {
+      font-size: 24px;
+      font-weight: bold;
+      color: #111827;
+      margin-top: 10px;
+    }
+
+    .dark-section {
+      background: #102a2a;
+      color: white;
+    }
+
+    .dark-section .section-title h2 {
+      color: white;
+    }
+
+    .dark-section .section-title p {
+      color: #cbd5d5;
+    }
+
+    .pricing-table {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: #0f766e;
+      color: white;
+      text-align: left;
+      padding: 18px;
+    }
+
+    td {
+      padding: 18px;
+      border-bottom: 1px solid #e5e7eb;
+      font-weight: bold;
+      color: #1f2933;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .about-box {
+      background: white;
+      padding: 35px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .about-box h2 {
+      color: #0f766e;
+      margin-bottom: 15px;
+      font-size: 34px;
+    }
+
+    .about-image {
+      background: #0f766e;
+      color: white;
+      min-height: 330px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 25px;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-item {
+      background: white;
+      height: 220px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #52616b;
+      padding: 20px;
+      font-weight: bold;
+    }
+
+    .review {
+      background: white;
+      padding: 28px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .review p {
+      margin-bottom: 15px;
+    }
+
+    .review strong {
+      color: #0f766e;
+    }
+
+    .faq-item {
+      background: white;
+      margin-bottom: 15px;
+      padding: 22px;
+      border-radius: 12px;
+      box-shadow: 0 5px 14px rgba(0,0,0,0.06);
+    }
+
+    .faq-item h3 {
+      color: #115e59;
+      margin-bottom: 8px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .contact-info,
+    .contact-form {
+      background: white;
+      padding: 35px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .contact-info h3,
+    .contact-form h3 {
+      color: #0f766e;
+      margin-bottom: 15px;
+      font-size: 26px;
+    }
+
+    .contact-info p {
+      margin-bottom: 12px;
+      font-size: 17px;
+      color: #1f2933;
+    }
+
+    form input,
+    form select,
+    form textarea {
+      width: 100%;
+      padding: 13px;
+      margin-bottom: 15px;
+      border: 1px solid #cbd5d5;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      background: #0f766e;
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #115e59;
+    }
+
+    .notice {
+      margin-top: 30px;
+      background: #ecfdf5;
+      border-left: 5px solid #0f766e;
+      padding: 20px;
+      border-radius: 8px;
+      color: #1f2933;
+    }
+
+    footer {
+      background: #111827;
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    @media (max-width: 800px) {
+      nav {
+        flex-direction: column;
+      }
+
+      nav ul {
+        justify-content: center;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      .hero p {
+        font-size: 18px;
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 55px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">BAAS SUPPORT</div>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Book Now</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Trash Can, Window & Dumpster Cleaning in Santa Fe</h1>
+      <p>
+        BAAS SUPPORT is a local Santa Fe cleaning service offering trash can,
+        exterior window, and dumpster cleaning. We provide simple pricing,
+        reliable service, and fast booking to help homes and businesses stay cleaner,
+        fresher, and more presentable.
+      </p>
+
+      <div class="price-strip">
+        <div class="price-pill">Trash Cans: $20 each</div>
+        <div class="price-pill">Windows: $5–$15 each</div>
+        <div class="price-pill">Dumpsters: $50–$100</div>
+      </div>
+
+      <div class="buttons">
+        <a class="btn btn-primary" href="#contact">Get a Free Quote</a>
+        <a class="btn btn-secondary" href="tel:505XXXXXXX">Text or Call</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Services</h2>
+        <p>Simple cleaning services that make your home or business look and smell better.</p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Trash Can Cleaning</h3>
+          <p>
+            Trash cans get dirty, smelly, and nasty fast. We wash, rinse, and deodorize
+            your cans so they are cleaner and easier to keep near your home.
+          </p>
+          <p class="price">$20 per can</p>
+        </div>
+
+        <div class="card">
+          <h3>Window Cleaning</h3>
+          <p>
+            We clean exterior windows for homes and small businesses. Pricing is based on
+            window size so you know the cost before we start.
+          </p>
+          <p class="price">$5 small | $10 medium | $15 large</p>
+        </div>
+
+        <div class="card">
+          <h3>Dumpster Cleaning</h3>
+          <p>
+            We clean dumpster areas for small businesses, apartments, and properties.
+            Pricing depends on size, smell, and condition.
+          </p>
+          <p class="price">$50–$100</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark-section" id="pricing">
+    <div class="container">
+      <div class="section-title">
+        <h2>Pricing</h2>
+        <p>Clear prices with no guessing games.</p>
+      </div>
+
+      <div class="pricing-table">
+        <table>
+          <tr>
+            <th>Service</th>
+            <th>Price</th>
+          </tr>
+          <tr>
+            <td>Small Window</td>
+            <td>$5 each</td>
+          </tr>
+          <tr>
+            <td>Medium Window</td>
+            <td>$10 each</td>
+          </tr>
+          <tr>
+            <td>Large Window</td>
+            <td>$15 each</td>
+          </tr>
+          <tr>
+            <td>Trash Can Cleaning</td>
+            <td>$20 per can</td>
+          </tr>
+          <tr>
+            <td>Dumpster Cleaning</td>
+            <td>$50–$100</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="notice">
+        <strong>Minimum job price:</strong> $40 recommended to cover travel, setup, and cleaning time.
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-title">
+        <h2>Popular Packages</h2>
+        <p>Good options for homeowners and small businesses.</p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Basic Bin Clean</h3>
+          <p>One trash can cleaned, rinsed, and deodorized.</p>
+          <p class="price">$20</p>
+        </div>
+
+        <div class="card">
+          <h3>Double Bin Clean</h3>
+          <p>Two trash cans cleaned after trash pickup.</p>
+          <p class="price">$40</p>
+        </div>
+
+        <div class="card">
+          <h3>Home Refresh</h3>
+          <p>Trash cans plus exterior windows. Great for houses before guests, weekends, or summer cleanup.</p>
+          <p class="price">Custom Quote</p>
+        </div>
+
+        <div class="card">
+          <h3>Business Dumpster Clean</h3>
+          <p>Dumpster or dumpster-area cleaning for small local businesses.</p>
+          <p class="price">$50–$100</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-box">
+          <h2>About BAAS SUPPORT</h2>
+          <p>
+            BAAS SUPPORT is a local Santa Fe summer cleaning business focused on
+            trash cans, exterior windows, and dumpster areas.
+          </p>
+          <br>
+          <p>
+            Our goal is simple: show up on time, work hard, price fairly, and leave every
+            job cleaner than we found it.
+          </p>
+          <br>
+          <p>
+            We serve homeowners and small businesses with easy booking,
+            simple prices, and reliable service.
+          </p>
+        </div>
+
+        <div class="about-image">
+          Add a real photo of your crew here later
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="container">
+      <div class="section-title">
+        <h2>Before & After Gallery</h2>
+        <p>Add real job photos here once you start cleaning. Real photos sell way better than stock photos.</p>
+      </div>
+
+      <div class="gallery">
+        <div class="gallery-item">Trash Can Before Photo</div>
+        <div class="gallery-item">Trash Can After Photo</div>
+        <div class="gallery-item">Window Before Photo</div>
+        <div class="gallery-item">Window After Photo</div>
+        <div class="gallery-item">Dumpster Before Photo</div>
+        <div class="gallery-item">Dumpster After Photo</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-title">
+        <h2>Reviews</h2>
+        <p>Use real reviews after your first few customers. These examples are placeholders.</p>
+      </div>
+
+      <div class="cards">
+        <div class="review">
+          <p>“They cleaned two trash cans and did a great job. Fast, polite, and easy to book.”</p>
+          <strong>— Local Customer</strong>
+        </div>
+
+        <div class="review">
+          <p>“Our windows looked way better after they finished. Good price and friendly service.”</p>
+          <strong>— Santa Fe Homeowner</strong>
+        </div>
+
+        <div class="review">
+          <p>“They showed up on time and cleaned the dumpster area behind our shop.”</p>
+          <strong>— Small Business Owner</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-title">
+        <h2>FAQ</h2>
+        <p>Quick answers before you book.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How much does trash can cleaning cost?</h3>
+        <p>Trash can cleaning is $20 per can.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How much does window cleaning cost?</h3>
+        <p>Small windows are $5, medium windows are $10, and large windows are $15.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How much does dumpster cleaning cost?</h3>
+        <p>Dumpster cleaning is $50–$100 depending on size and condition.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Do you clean high windows?</h3>
+        <p>No. We focus on safer exterior window cleaning and avoid dangerous high ladder jobs.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Do you climb inside dumpsters?</h3>
+        <p>No. We clean safely from the outside and do not climb inside dumpsters.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>What areas do you serve?</h3>
+        <p>We serve Santa Fe and nearby areas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="dark-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Book a Cleaning</h2>
+        <p>Send your info and we’ll get back to you with a quote.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Contact Info</h3>
+          <p><strong>Phone:</strong> 505-XXX-XXXX</p>
+          <p><strong>Email:</strong> yourbusiness@email.com</p>
+          <p><strong>Service Area:</strong> Santa Fe, New Mexico</p>
+          <p><strong>Services:</strong> Trash cans, exterior windows, and dumpsters</p>
+          <br>
+          <p>
+            For the fastest quote, send how many trash cans, windows, or dumpsters you need cleaned.
+          </p>
+        </div>
+
+        <div class="contact-form">
+          <h3>Request a Quote</h3>
+
+          <form action="mailto:yourbusiness@email.com" method="post" enctype="text/plain">
+            <input type="text" name="Name" placeholder="Your Name" required>
+
+            <input type="tel" name="Phone" placeholder="Phone Number" required>
+
+            <input type="text" name="Address" placeholder="Address or Area">
+
+            <select name="Service" required>
+              <option value="">Select a Service</option>
+              <option value="Trash Can Cleaning">Trash Can Cleaning</option>
+              <option value="Window Cleaning">Window Cleaning</option>
+              <option value="Dumpster Cleaning">Dumpster Cleaning</option>
+              <option value="Multiple Services">Multiple Services</option>
+            </select>
+
+            <textarea name="Message" placeholder="How many cans, windows, or dumpsters do you need cleaned?"></textarea>
+
+            <button type="submit">Send Request</button>
+          </form>
+
+          <p style="font-size: 13px; color: #52616b; margin-top: 12px;">
+            Note: This basic form opens the customer’s email app. For a real form, use Formspree, Google Forms, or another form service.
+          </p>
+        </div>
+      </div>
+
+      <div class="notice">
+        <strong>Safety Note:</strong> We do not climb into dumpsters or take unsafe high-window ladder jobs.
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 BAAS SUPPORT. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
